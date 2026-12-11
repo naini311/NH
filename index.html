@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nahyun Kim</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -18,6 +19,7 @@
     display: flex;
     flex-direction: column;
     height: 100vh;
+    height: 100dvh;       /* 모바일 주소창 높이 대응 */
     position: relative;   /* 이미지 레이어의 기준점 */
   }
 
@@ -25,7 +27,7 @@
     font-family: 'Helvetica Neue', Helvetica;
     padding: 10px 10px 0;
     position: relative;
-    z-index: 1;   /* 텍스트를 이미지보다 위/아래 어디 둘지 조절 가능 */
+    z-index: 1;
   }
 
   .hero h1 {
@@ -36,35 +38,39 @@
     letter-spacing: -0.02em;
   }
 
+  .m-br { display: none; }   /* 모바일에서만 쓰는 줄바꿈 */
+
  /* ===== 얼굴 이미지 10개: 텍스트 영역 위에 겹쳐서 절대 배치 ===== */
 .face-layer {
   position: absolute;
   top: 9vw;
   left: 0;
   width: 100%;
-  height: auto; /* 기존 50% -> auto로 변경 */
+  height: auto;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(2, auto); /* 기존 repeat(2, 1fr) -> repeat(2, auto)로 변경 */
+  grid-template-rows: repeat(2, auto);
   padding: 5px;
-  row-gap: 0px; /* 원하는 간격 수치 지정 (예: 0px ~ 10px) */
+  row-gap: 0px;
   column-gap: 2px;
   z-index: 2;
 }
 
   .face-layer img {
   width: 70%;
-  height: auto; /* 기존 65% -> auto로 변경해 비율 유지 */
+  height: auto;
   object-fit: contain;
   opacity: 0;
   transform: scale(0.9);
   transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
   cursor: pointer;
   pointer-events: auto;
-  justify-self: center; /* 이미지 좌우 중앙 정렬 */
+  justify-self: center;
+  -webkit-tap-highlight-color: transparent;
 }
 
-  .face-layer img:hover {
+  .face-layer img:hover,
+  .face-layer img.on {
     opacity: 1;
     transform: scale(1);
   }
@@ -88,15 +94,45 @@
     text-decoration: none;
     color: #000;
   }
+
+  /* ===== 모바일 ===== */
+  @media (max-width: 768px) {
+    .hero { padding: 14px 12px 0; }
+
+    .hero h1 {
+      font-size: 10.5vw;
+      line-height: 0.85;
+    }
+
+    .m-br { display: inline; }
+
+    /* 얼굴 그리드: 텍스트 아래 남는 공간 가운데에 배치 */
+    .face-layer {
+      position: relative;
+      top: auto;
+      flex: 1;
+      align-content: center;
+      padding: 8px;
+      row-gap: 10px;
+    }
+
+    .face-layer img { width: 92%; }
+
+    footer {
+      position: relative;
+      padding: 0 12px calc(14px + env(safe-area-inset-bottom));
+      font-size: 14px;
+    }
+  }
 </style>
 </head>
 <body>
 
   <div class="hero">
-    <h1>I'M NAHYUN KIM.<br>VISUAL DESIGNER,<br>BASED IN SOUTH KOREA</h1>
+    <h1>I'M NAHYUN KIM.<br>VISUAL DESIGNER,<br>BASED IN<br class="m-br"> SOUTH KOREA</h1>
   </div>
 
-  <!-- 얼굴 이미지 10개: 텍스트 위에 겹쳐서 배치, 호버 시 나타남 -->
+  <!-- 얼굴 이미지 10개: PC는 호버, 모바일은 탭하면 나타남 -->
   <div class="face-layer">
     <img src="face1.png" alt="">
     <img src="face2.png" alt="">
@@ -116,6 +152,15 @@
     <a href="work.html">WORK</a>
     <a href="https://www.instagram.com/projectskgus" target="_blank">INSTAGRAM</a>
   </footer>
+
+<script>
+  // 터치 기기(호버 없음): 탭하면 얼굴이 켜지고/꺼짐
+  if (window.matchMedia('(hover: none)').matches) {
+    document.querySelectorAll('.face-layer img').forEach(img => {
+      img.addEventListener('click', () => img.classList.toggle('on'));
+    });
+  }
+</script>
 
 </body>
 </html>

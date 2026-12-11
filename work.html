@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work - Nahyun Kim</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -11,6 +12,7 @@
     padding: 40px 40px 200px;
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
   }
 
   .top-bar {
@@ -22,9 +24,7 @@
     background: #ffffff;
   }
 
-  .section {
-    margin-bottom: 50px;
-  }
+  .section { margin-bottom: 50px; }
 
   .section-label {
     font-size: 16px;
@@ -38,22 +38,20 @@
 }
 
 .grid img {
-  height: 120px;         /* 원하는 세로 높이로 조절 */
-  width: auto;           /* 가로는 원본 비율대로 자동 계산 */
+  height: 120px;
+  width: auto;
   object-fit: cover;
   opacity: 0.4;
   transition: opacity 0.2s ease;
   cursor: pointer;
 }
 
-  .grid img:hover {
-    opacity: 1;
-  }
+  .grid img:hover { opacity: 1; }
 
-  /* 뒤로가기*/
+  /* 뒤로가기 */
   .back-btn {
     z-index: 10;
-     font-family: 'Helvetica Neue', Helvetica;
+    font-family: 'Helvetica Neue', Helvetica;
     position: absolute;
     bottom: 10px;
     left: 50px;
@@ -68,9 +66,7 @@
     text-transform: uppercase;
   }
 
-  .back-btn img {
-    width: 50px;
-  }
+  .back-btn img { width: 50px; }
 
   /* 카피라이트: 화면 맨 아래 */
   footer {
@@ -83,6 +79,54 @@
     color: #333;
     line-height: 1.6;
   }
+
+  /* ===== 모바일 ===== */
+  @media (max-width: 768px) {
+    body { padding: 28px 0 150px; }
+
+    .section { margin-bottom: 36px; }
+
+    .section-label {
+      font-size: 14px;
+      margin-bottom: 10px;
+      padding: 0 16px;
+    }
+
+    /* 섹션마다 가로 스와이프 */
+    .grid {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 8px;
+      padding: 0 16px;
+      scroll-padding: 0 16px;
+    }
+    .grid::-webkit-scrollbar { display: none; }
+
+    .grid img {
+      height: 42vw;
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+    }
+
+    .back-btn {
+      left: 16px;
+      bottom: calc(52px + env(safe-area-inset-bottom));
+    }
+    .back-btn img { width: 40px; }
+
+    footer {
+      font-size: 10px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+  }
+
+  /* 터치 기기는 호버가 없으니 처음부터 선명하게 */
+  @media (hover: none) {
+    .grid img { opacity: 1; }
+  }
 </style>
 </head>
 <body>
@@ -93,13 +137,12 @@
   <div class="section">
     <div class="section-label">(01)</div>
     <div class="grid">
-   <img src="hl-1.jpg" alt="">
+      <img src="hl-1.jpg" alt="">
       <img src="hl-2.jpg" alt="">
       <img src="hl-3.jpg" alt="">
       <img src="hl-4.jpg" alt="">
       <img src="hl-5.jpg" alt="">
       <img src="hl-6.jpg" alt="">
-
     </div>
   </div>
 
@@ -117,11 +160,11 @@
   <div class="section">
     <div class="section-label">(03)</div>
     <div class="grid four">
-      <img src="언캐니1.png" alt="">
-      <img src="언캐니2.png" alt="">
-      <img src="언캐니3.png" alt="">
-      <img src="언캐니4.JPG" alt="">
-      <img src="언캐니5.jpg" alt="">
+      <img src="언캐니1.png" alt="">
+      <img src="언캐니2.png" alt="">
+      <img src="언캐니3.png" alt="">
+      <img src="언캐니4.JPG" alt="">
+      <img src="언캐니5.jpg" alt="">
     </div>
   </div>
 
