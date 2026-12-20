@@ -4,7 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nahyun Kim</title>
+<link rel="icon" type="image/png" href="FA.png">
+<link rel="stylesheet" href="style.css">
 <style>
+  /* ===== 여기서 조절 ===== */
+  :root {
+    --cols: 9;                        /* 사진 격자 가로 칸 수 — PC */
+    --dim: 0.6;                       /* 사진 어둡게 (0 = 원본, 1 = 완전 검정) */
+    --text: 19px;                     /* 글자 크기 — PC */
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
@@ -13,170 +22,278 @@
   }
 
   body {
-    font-family: 'Helvetica Neue', Helvetica;
-    background: linear-gradient(to bottom, #ffffff 0%, #ffff00 100%);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #000;
+    color: #fff;
     position: relative;
     overflow: hidden;
     min-height: 100dvh;
+    font-size: var(--text);
+    line-height: 1.3;
   }
 
-  .top-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
+  /* ===== 배경: 표지판 사진 격자 ===== */
+  .wall {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), 1fr);
+    align-content: start;
+    z-index: 0;
+  }
+
+  /* 사진 위에 검은 막: 흰 글자가 잘 읽히게 */
+  .wall::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, var(--dim));
+    pointer-events: none;
+  }
+
+  .cell {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .cell img {
     width: 100%;
-    height: 6px;
-    background: #ffffff;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
- /* 얼굴 그림 3개 겹쳐서 배치하는 영역 */
-.face-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
+  .cell img.flip { transform: scaleX(-1); }   /* 좌우 반전 사진 */
 
-.face-layer img {
-  position: absolute;
-  max-height: 70%;
-  width: auto;
-  object-fit: contain;
-  opacity: 0;
-  animation: fadeIn 2.8s ease forwards;
-}
+  /* ===== 링크: 평소엔 밑줄, 호버하면 흰 네모 박스 (BACK 버튼은 제외) ===== */
+  a:not(.back-btn) {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.12em;
+    padding: 0 2px;
+    margin: 0 -2px;
+  }
 
-.face-1 { left: 5%;  top: 3%; max-height: 65%; animation-delay: 0s; }
-.face-2 { left: 25%; top: 3%; max-height: 65%; animation-delay: 1.5s; }
-.face-3 { left: 45%; top: 3%; max-height: 65%; animation-delay: 3s; }
+  a:not(.back-btn):hover {
+    background: #fff;
+    color: #000;
+  }
 
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-  /* 텍스트 영역 */
-  .content {
-    font-family: 'Helvetica Neue', Helvetica;
+  /* ===== 왼쪽 위: 소개 글 ===== */
+  .bio {
     position: absolute;
-    bottom: 80px;
-    left: 60px;
+    top: 14px;
+    left: 14px;
+    width: min(520px, calc(100% - 28px));
     z-index: 10;
   }
 
-  .content h1 {
-    font-size: 5.5vw;
-    font-weight: 900;
-    text-transform: uppercase;
-    line-height: 1;
-    margin-bottom: 20px;
+  .bio p + p,
+  .bio section { margin-top: 0.6em; }
+
+  .bio .indent { text-indent: 2em; }          /* 첫 줄 들여쓰기 */
+
+  .bio section {
+    margin-top: 2em;
+    padding-left: 2em;                          /* 섹션은 통째로 들여쓰기 */
   }
 
-  .content .subtitle {
-    font-size: 20px;
-    margin-bottom: 4px;
+  .bio h2 {
+    font-size: 1em;
+    font-weight: 400;
   }
 
-  .content .subtitle a {
-    color: inherit;
-    text-decoration: none;
-  }
+  .bio section a { display: inline-block; }
 
-  .content .info {
-    font-size: 16px;
-    margin-top: 20px;
-    line-height: 1.4;
-  }
-
-  /* 뒤로가기 버튼 */
-  .back-btn {
-    font-family: 'Helvetica Neue', Helvetica;
-    position: absolute;
-    bottom: 10px;
-    left: 50px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    text-decoration: none;
-    color: #ff0000;
-    font-size: 12px;
-    font-weight: 900;
-    text-transform: uppercase;
-    z-index: 11;
-  }
-
-  .back-btn img { width: 50px; }
+  /* BACK 버튼: 어두운 배경이라 흰색 */
+  .back-btn { color: #fff; }
 
   /* ===== 모바일 ===== */
   @media (max-width: 768px) {
-    /* 세로 화면이라 얼굴을 위쪽에, 가로폭 기준으로 겹치기 */
-    .face-layer img { max-height: none; }
-    .face-1 { left: -4%; top: 4%; width: 62%; }
-    .face-2 { left: 19%; top: 4%; width: 62%; }
-    .face-3 { left: 42%; top: 4%; width: 62%; }
-
-    .content {
-      left: 20px;
-      right: 20px;
-      bottom: calc(92px + env(safe-area-inset-bottom));
+    :root {
+      --cols: 4;                      /* 사진 격자 가로 칸 수 — 모바일 */
+      --text: 15px;                   /* 글자 크기 — 모바일 */
     }
 
-    .content h1 {
-      font-size: 15vw;
-      line-height: 0.9;
-      margin-bottom: 16px;
-    }
-
-    .content .subtitle {
-      font-size: 15px;
-      word-break: break-all;
-    }
-
-    .content .info {
-      font-size: 13px;
-      margin-top: 14px;
-    }
-
-    .back-btn {
-      left: 20px;
-      bottom: calc(14px + env(safe-area-inset-bottom));
-    }
-
-    .back-btn img { width: 40px; }
+    .bio { width: calc(100% - 28px); }
   }
 </style>
 </head>
 <body>
 
-  <div class="top-bar"></div>
+  <!-- 배경 사진 격자 (스크립트가 채움) -->
+  <div class="wall" id="wall"></div>
 
-  <!-- 얼굴 그림 3개: 흐린 것부터 진한 것 순으로 겹쳐 배치 -->
-  <div class="face-layer">
-    <img class="face-1" src="1.png" alt="">
-    <img class="face-2" src="2.png" alt="">
-    <img class="face-3" src="3.png" alt="">
+  <!-- 왼쪽 위: 소개 글 (자유롭게 고쳐 써도 됨) -->
+  <div class="bio">
+    <p>Hi, I’m Nahyun Kim. Working across interactive installation, sound, web, and more.</p>
+    <p>Studying Design Convergence at Hongik University (2024~).</p>
+
+    <section>
+      <h2>Contact</h2>
+      <a href="mailto:nhnonghyupeunhaeng@gmail.com">nhnonghyupeunhaeng@gmail.com</a><br>
+      <a href="https://www.instagram.com/projectskgus" target="_blank">instagram</a>
+    </section>
+
   </div>
 
-  <!-- 텍스트 콘텐츠 -->
-  <div class="content">
-    <h1>Nahyun<br>Kim</h1>
-    <div class="subtitle">Visual · Sound</div>
-    <div class="subtitle"><a href="mailto:nahyeon050300@gmail.com">nahyeon050300@gmail.com</a></div>
-    <div class="subtitle"><a href="https://www.linkedin.com/in/9ni" target="_blank">www.linkedin.com/in/9ni</a></div>
-    <div class="info">
-      HONGIK UNIVERSITY<br>
-      DESIGN CONVERGENCE 2024~
-    </div>
-  </div>
-
-  <!-- 뒤로가기 버튼 -->
+  <!-- 뒤로가기 버튼 (스타일은 style.css) -->
   <a href="index.html" class="back-btn">
     <img src="back.png" alt="Back">
     BACK
   </a>
+
+<script>
+  // ===== 표지판 사진: 파일 번호별 기울기 (도) =====
+  //  0 = 똑바로,  - = 왼쪽으로 기울어짐,  + = 오른쪽으로,  180 = 앞으로 쓰러짐
+  const LEANS = [
+     5,  -3,   0,   4,  -8,  -2, -12,   3,   // sign/00 ~ 07
+    -4,  -9, -11, -35, -65, -25, 180,  70,   // sign/08 ~ 15
+    12,  22,   8,  -2,   2,  -1,   1,   6    // sign/16 ~ 23
+  ];
+  const MIRROR = true;      // 좌우 반전 사진도 써서 기울기 종류 2배로
+  const MAX_LEAN = 70;      // 옆으로 가장 많이 누운 사진의 기울기
+  const JITTER = 6;         // 칸마다 살짝 다르게 (똑같아 보이지 않게)
+  const REACH = 0.3;        // 마우스에서 멀수록 덜 기울어짐 (클수록 멀리까지 많이 기울어짐)
+
+  // 고를 수 있는 사진 목록 만들기
+  const options = [];
+  LEANS.forEach((lean, i) => {
+    const src = `sign/${String(i).padStart(2, '0')}.jpg`;
+    options.push({ src, lean, flip: false });
+    if (MIRROR && lean !== 0 && lean !== 180) options.push({ src, lean: -lean, flip: true });
+    new Image().src = src;   // 미리 불러오기
+  });
+
+  // 원하는 방향(도)에 가장 가까운 사진 고르기
+  //  dist: 마우스까지 거리(px), 가까울수록 많이 기울어짐
+  function pick(angle, jitter, dist, cellW) {
+    let a = ((angle + 180) % 360 + 360) % 360 - 180;    // -180 ~ 180
+    const strength = 0.3 + 0.7 * Math.exp(-dist / (window.innerWidth * REACH));
+    let want;
+    if (Math.abs(a) > 150 && dist < cellW * 2.2) want = 180;   // 바로 아래에 마우스 → 앞으로 쓰러짐
+    else want = Math.max(-90, Math.min(90, a)) * (MAX_LEAN / 90) * strength + jitter;
+    let best = options[0], bestD = Infinity;
+    for (const o of options) {
+      const d = Math.abs(o.lean - want);
+      if (d < bestD) { bestD = d; best = o; }
+    }
+    return best;
+  }
+
+  // ===== 격자 채우기 =====
+  const wall = document.getElementById('wall');
+  let cells = [];
+
+  function build() {
+    const cols = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--cols'));
+    const cellW = window.innerWidth / cols;
+    const rows = Math.ceil(window.innerHeight / (cellW * 4 / 3));
+    wall.innerHTML = '';
+    cells = [];
+    for (let i = 0; i < cols * rows; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      const img = document.createElement('img');
+      img.alt = '';
+      cell.appendChild(img);
+      wall.appendChild(cell);
+      cells.push({ el: cell, img, jitter: (Math.random() * 2 - 1) * JITTER, cur: null });
+    }
+    measure();
+    dirty = true;
+  }
+
+  function measure() {
+    cells.forEach(c => {
+      const r = c.el.getBoundingClientRect();
+      c.cx = r.left + r.width / 2;
+      c.cy = r.top + r.height / 2;
+      c.w  = r.width;
+    });
+  }
+
+  // ===== 어디를 쳐다볼지 =====
+  let target = { x: window.innerWidth / 2, y: -200 };   // 마우스/손가락 위치
+  let tiltAngle = null;                                  // 폰 기울기 (있으면 우선)
+  let idle = true;                                       // 아직 아무 입력 없음
+  let dirty = true;
+
+  function apply(opt, c) {
+    if (c.cur === opt) return;
+    c.cur = opt;
+    c.img.src = opt.src;
+    c.img.classList.toggle('flip', opt.flip);
+  }
+
+  function update(t) {
+    // 입력 전에는 보이지 않는 점이 화면 위를 천천히 돌아다님
+    if (idle && tiltAngle === null) {
+      const W = window.innerWidth, H = window.innerHeight;
+      target.x = W / 2 + Math.sin(t / 1400) * W * 0.6;
+      target.y = H / 2 + Math.cos(t / 1900) * H * 0.7;
+      dirty = true;
+    }
+    if (dirty) {
+      cells.forEach(c => {
+        if (tiltAngle !== null) {
+          apply(pick(tiltAngle, c.jitter, 0, c.w), c);
+          return;
+        }
+        const dx = target.x - c.cx, dy = target.y - c.cy;
+        const angle = Math.atan2(dx, -dy) * 180 / Math.PI;
+        apply(pick(angle, c.jitter, Math.hypot(dx, dy), c.w), c);
+      });
+      dirty = false;
+    }
+    requestAnimationFrame(update);
+  }
+
+  // PC: 마우스
+  window.addEventListener('mousemove', e => {
+    idle = false;
+    target.x = e.clientX; target.y = e.clientY;
+    dirty = true;
+  });
+
+  // 모바일: 손가락으로 만지거나 끌어도 따라옴
+  window.addEventListener('touchmove', e => {
+    idle = false;
+    const t = e.touches[0];
+    target.x = t.clientX; target.y = t.clientY;
+    dirty = true;
+  }, { passive: true });
+
+  // 모바일: 폰을 기울이면 표지판도 같이 기울어짐
+  function onTilt(e) {
+    if (e.gamma === null) return;
+    tiltAngle = Math.max(-90, Math.min(90, e.gamma * 1.6));
+    dirty = true;
+  }
+
+  function enableTilt() {
+    if (typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function') {
+      // 아이폰: 처음 한 번 탭할 때 허락받기
+      DeviceOrientationEvent.requestPermission()
+        .then(res => { if (res === 'granted') window.addEventListener('deviceorientation', onTilt); })
+        .catch(() => {});
+    } else {
+      window.addEventListener('deviceorientation', onTilt);
+    }
+  }
+
+  if (window.matchMedia('(hover: none)').matches) {
+    window.addEventListener('touchstart', enableTilt, { once: true });
+    if (typeof DeviceOrientationEvent === 'undefined' ||
+        typeof DeviceOrientationEvent.requestPermission !== 'function') enableTilt();
+  }
+
+  window.addEventListener('resize', build);
+  build();
+  requestAnimationFrame(update);
+</script>
 
 </body>
 </html>

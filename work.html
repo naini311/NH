@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Work - Nahyun Kim</title>
+<link rel="icon" type="image/png" href="FA.png">
+<link rel="stylesheet" href="style.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -13,6 +15,8 @@
     position: relative;
     min-height: 100vh;
     min-height: 100dvh;
+    background: #000;     /* 배경 (반전: 검정) */
+    color: #fff;          /* 글자 (반전: 흰색) */
   }
 
   .top-bar {
@@ -21,7 +25,7 @@
     left: 0;
     width: 100%;
     height: 6px;
-    background: #ffffff;
+    background: #000;
   }
 
   .section { margin-bottom: 50px; }
@@ -31,42 +35,22 @@
     margin-bottom: 16px;
   }
 
- .grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.grid img {
-  height: 120px;
-  width: auto;
-  object-fit: cover;
-  opacity: 0.4;
-  transition: opacity 0.2s ease;
-  cursor: pointer;
-}
-
-  .grid img:hover { opacity: 1; }
-
-  /* 뒤로가기 */
-  .back-btn {
-    z-index: 10;
-    font-family: 'Helvetica Neue', Helvetica;
-    position: absolute;
-    bottom: 10px;
-    left: 50px;
+  .grid {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    text-decoration: none;
-    color: #ff0000;
-    font-size: 12px;
-    font-weight: 900;
-    text-transform: uppercase;
+    flex-wrap: wrap;
+    gap: 12px;
   }
 
-  .back-btn img { width: 50px; }
+  .grid img {
+    height: 120px;
+    width: auto;
+    object-fit: cover;
+    opacity: 0.4;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+  }
+
+  .grid img:hover { opacity: 1; }
 
   /* 카피라이트: 화면 맨 아래 */
   footer {
@@ -75,8 +59,8 @@
     left: 0;
     width: 100%;
     text-align: center;
-    font-size: 12px;
-    color: #333;
+    font-size: 9px;
+    color: #bbb;
     line-height: 1.6;
   }
 
@@ -84,10 +68,10 @@
   @media (max-width: 768px) {
     body { padding: 28px 0 150px; }
 
-    .section { margin-bottom: 36px; }
+    .section { margin-bottom: 23px; }
 
     .section-label {
-      font-size: 14px;
+      font-size: 11px;
       margin-bottom: 10px;
       padding: 0 16px;
     }
@@ -99,26 +83,20 @@
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      gap: 8px;
+      gap: 6px;
       padding: 0 16px;
       scroll-padding: 0 16px;
     }
     .grid::-webkit-scrollbar { display: none; }
 
     .grid img {
-      height: 42vw;
+      height: 28vw;
       flex: 0 0 auto;
       scroll-snap-align: start;
     }
 
-    .back-btn {
-      left: 16px;
-      bottom: calc(52px + env(safe-area-inset-bottom));
-    }
-    .back-btn img { width: 40px; }
-
     footer {
-      font-size: 10px;
+      font-size: 5px;
       bottom: calc(12px + env(safe-area-inset-bottom));
     }
   }
@@ -127,6 +105,42 @@
   @media (hover: none) {
     .grid img { opacity: 1; }
   }
+
+  /* ===== 공사중 문구: 실시간으로 타이핑되는 모션 ===== */
+  .wip {
+    font-size: 5vw;                   /* 글자 크기 — PC */
+    font-weight: 200;
+    line-height: 1.15;
+    white-space: pre-line;            /* 줄바꿈 살리기 */
+    margin-top: 10px;
+    min-height: 2.3em;                /* 두 줄 자리 미리 잡아서 아래가 안 출렁이게 */
+  }
+
+  /* 깜빡이는 커서 */
+  .wip .caret {
+    display: inline-block;
+    width: 0.04em;
+    height: 0.9em;
+    margin-left: 0.06em;
+    background: currentColor;
+    vertical-align: -0.08em;
+    animation: caret 1s steps(1) infinite;
+  }
+
+  @keyframes caret {
+    50% { opacity: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .wip {
+      font-size: 10vw;                /* 글자 크기 — 모바일 */
+      padding: 0 16px;
+      margin-top: 18px;
+    }
+  }
+
+  /* BACK 버튼: 검정 배경이라 흰색 */
+  .back-btn { color: #fff; }
 </style>
 </head>
 <body>
@@ -149,7 +163,7 @@
   <!-- 섹션 02 -->
   <div class="section">
     <div class="section-label">(02)</div>
-    <div class="grid four">
+    <div class="grid">
       <img src="ear1.png" alt="">
       <img src="ear2.png" alt="">
       <img src="ear3.png" alt="">
@@ -159,7 +173,7 @@
   <!-- 섹션 03 -->
   <div class="section">
     <div class="section-label">(03)</div>
-    <div class="grid four">
+    <div class="grid">
       <img src="uncanny1.jpeg" alt="">
       <img src="uncanny2.jpeg" alt="">
       <img src="uncanny3.jpeg" alt="">
@@ -167,6 +181,9 @@
       <img src="uncanny5.jpeg" alt="">
     </div>
   </div>
+
+  <!-- 공사중 문구 (스크립트가 한 글자씩 타이핑) -->
+  <div class="wip"><span id="wipText"></span><span class="caret"></span></div>
 
   <!-- 뒤로가기 -->
   <a href="index.html" class="back-btn">
@@ -179,6 +196,58 @@
     COPYRIGHT © NAHYUN KIM. ALL RIGHTS RESERVED.<br>
     BASED IN SOUTH KOREA.
   </footer>
+
+<script>
+  // ===== 공사중 문구 =====
+  const WIP_TEXT = '아직\n쩜 쩜 쩜 . . .';   // \n = 줄바꿈
+  const TYPE_SPEED  = 120;    // 한 타 속도 (ms)
+  const ERASE_SPEED = 45;     // 지우는 속도 (ms)
+  const HOLD = 1800;          // 다 쓰고 기다리는 시간 (ms)
+
+  // 한글을 진짜 키보드로 치는 것처럼 자모 단위로 쪼개기 (ㅇ → 아 → 앚 → 아지 → 직)
+  const CHO  = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  const JONG = ['', 'ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const isHangul = c => c >= '가' && c <= '힣';
+  const make = (cho, jung, jong) => String.fromCharCode(0xAC00 + (cho * 21 + jung) * 28 + jong);
+
+  function typingSteps(text) {
+    const steps = [];
+    let done = '';
+    for (const ch of text) {
+      if (!isHangul(ch)) { done += ch; steps.push(done); continue; }
+      const code = ch.charCodeAt(0) - 0xAC00;
+      const cho = Math.floor(code / 588), jung = Math.floor((code % 588) / 28), jong = code % 28;
+      // 1) 자음 치기: 앞 글자에 받침이 없으면 받침으로 붙었다가 (아 + ㅈ → 앚)
+      const prev = done.slice(-1);
+      const asJong = JONG.indexOf(CHO[cho]);
+      if (isHangul(prev) && (prev.charCodeAt(0) - 0xAC00) % 28 === 0 && asJong > 0) {
+        steps.push(done.slice(0, -1) + String.fromCharCode(prev.charCodeAt(0) + asJong));
+      } else {
+        steps.push(done + CHO[cho]);
+      }
+      // 2) 모음 치기 → 받침이 다음 글자로 넘어감 (앚 → 아지)
+      steps.push(done + make(cho, jung, 0));
+      // 3) 받침 치기
+      if (jong) steps.push(done + make(cho, jung, jong));
+      done += ch;
+    }
+    return steps;
+  }
+
+  const wipEl = document.getElementById('wipText');
+  const steps = typingSteps(WIP_TEXT);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  async function loop() {
+    while (true) {
+      for (const s of steps) { wipEl.textContent = s; await sleep(TYPE_SPEED + Math.random() * 60); }
+      await sleep(HOLD);
+      for (let i = WIP_TEXT.length - 1; i >= 0; i--) { wipEl.textContent = WIP_TEXT.slice(0, i); await sleep(ERASE_SPEED); }
+      await sleep(600);
+    }
+  }
+  loop();
+</script>
 
 </body>
 </html>

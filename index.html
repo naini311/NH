@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nahyun Kim</title>
+<link rel="icon" type="image/png" href="FA.png">
 <style>
+  /* ===== 여기서 조절 ===== */
+  :root {
+    --bg: #000;           /* 배경색 (반전: 검정) */
+    --fg: #fff;           /* 글자·선 색 (반전: 흰색) */
+    --face-filter: invert(1);   /* 얼굴 그림 색 반전 (원래대로: none) */
+    --wide: 0.15em;       /* 자간 넓을 때 */
+    --tight: -0.49em;     /* 자간 겹칠 때 */
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
@@ -14,66 +24,202 @@
   }
 
   body {
-    background: #fff;
-    font-family: 'Helvetica Neue', Helvetica;
-    display: flex;
-    flex-direction: column;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
     height: 100vh;
     height: 100dvh;       /* 모바일 주소창 높이 대응 */
-    position: relative;   /* 이미지 레이어의 기준점 */
+    position: relative;
   }
 
+  /* ===== 이름 3줄 (볼드 / 레귤러 / 라이트) ===== */
   .hero {
-    font-family: 'Helvetica Neue', Helvetica;
-    padding: 10px 10px 0;
+    padding: 14px 12px 0;
     position: relative;
-    z-index: 1;
+    z-index: 2;                       /* 이름이 시계 위에 오게 */
   }
 
   .hero h1 {
-    font-size: 6vw;
-    font-weight: 900;
-    line-height: 0.8;
+    font-size: 10.5vw;                /* 이름 크기 — 모바일 */
+    line-height: 1;
     text-transform: uppercase;
-    letter-spacing: -0.02em;
+    white-space: nowrap;              /* 넓어져도 줄바꿈 안 되게 */
+    margin-bottom: 0.2em;
+    animation: breathe 3s ease-in-out infinite;
   }
 
- /* ===== 얼굴 이미지 10개: 텍스트 영역 위에 겹쳐서 절대 배치 ===== */
-.face-layer {
-  position: absolute;
-  top: 9vw;
-  left: 0;
-  width: 100%;
-  height: auto;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(2, auto);
-  padding: 5px;
-  row-gap: 0px;
-  column-gap: 2px;
-  z-index: 2;
-}
+  .hero h1.bold    { font-weight: 700; }
+  .hero h1.regular { font-weight: 400; animation-delay: 0.3s; }
+  .hero h1.light   { font-weight: 100; animation-delay: 0.6s; }
 
-  .face-layer img {
-  width: 70%;
-  height: auto;
-  object-fit: contain;
-  opacity: 0;
-  transform: scale(0.9);
-  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  cursor: pointer;
-  pointer-events: auto;
-  justify-self: center;
-  -webkit-tap-highlight-color: transparent;
-}
-
-  .face-layer img:hover,
-  .face-layer img.on {
-    opacity: 1;
-    transform: scale(1);
+  /* 모바일: 넓어졌다 겹쳤다 계속 반복 */
+  @keyframes breathe {
+    0%, 100% { letter-spacing: var(--wide); }
+    50%      { letter-spacing: var(--tight); }
   }
-  /* ===== 얼굴 이미지 레이어 끝 ===== */
 
+
+  /* ===== 가로로 긴 타원 얼굴 시계 (PC 화면 아래쪽, 크게) ===== */
+  .clock-face {
+    --h: 70vh;                        /* 시계 높이 */
+    --w: 92vw;                        /* 시계 너비 */
+    --hour-len: 0.13;                 /* 시침 선 길이 */
+    --min-len: 0.2;                   /* 분침 선 길이 */
+    --sec-len: 0.22;                  /* 초침 선 길이 (자동으로 숫자까지 늘어남) */
+    --tip: 0.2;                       /* 바늘 끝 얼굴 크기 */
+    --neck: 15%;
+    --chin-x: 42%;
+    --hub: 0.13;                      /* 가운데 눈알 크기 */
+    --num-size: 0.045;               /* 한글 숫자 글자 크기 (시계 높이 대비) */
+    --line-color: var(--fg);               /* 테두리 색 */
+    --hand-color: var(--fg);               /* 시침·분침 색 */
+    --sec-color:  var(--fg);               /* 초침 색 */
+
+    position: absolute;
+    left: 50%;                        /* 가로 중심 위치 */
+    top: 57%;                         /* 세로 중심 위치 */
+    transform: translate(-50%, -50%);
+    height: var(--h);
+    width: var(--w);
+    border: 0.8px solid var(--line-color);
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  /* 한글 숫자 일~십이 */
+  .num {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: calc(var(--h) * var(--num-size));
+    font-weight: 300;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--line-color);
+  }
+
+  /* 바늘: 가운데에서 위로 뻗은 선, 아래 끝이 회전축 */
+  .hand {
+    position: absolute;
+    left: 50%;
+    bottom: 50%;
+    background: var(--hand-color);
+    transform-origin: 50% 100%;
+    transform: translateX(-50%) rotate(0deg);
+  }
+
+  .hand.hour   { height: calc(var(--h) * var(--hour-len)); width: 0.7px; }
+  .hand.minute { height: calc(var(--h) * var(--min-len));  width: 0.7px; }
+  .hand.second { height: calc(var(--h) * var(--sec-len));  width: 0.7px; background: var(--sec-color); }
+
+  /* 바늘 끝에 달린 얼굴: 얼굴 아래(목)가 선 끝에 닿게 */
+  .hand img {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(calc(-1 * var(--chin-x)), calc(-100% + var(--neck)));
+    width: auto;
+  }
+
+  .hand img { filter: var(--face-filter); }        /* 검정 얼굴 → 흰 얼굴 */
+  .hand.hour img   { height: calc(var(--h) * var(--tip)); }
+  .hand.minute img { height: calc(var(--h) * var(--tip) * 0.9); }
+  .hand.second img { height: calc(var(--h) * var(--tip) * 0.7); }
+
+  /* 가운데 축: 눈알 (흑백) — 눈동자가 초침 방향을 봄 */
+  .eye {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(var(--h) * var(--hub));
+    height: calc(var(--h) * var(--hub));
+    transform: translate(-50%, -50%);
+    background: var(--bg);
+    border: 0.8px solid var(--line-color);   /* 시계 테두리와 같은 두께·색 */
+    border-radius: 50%;
+    overflow: hidden;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  /* 홍채: 선만 있는 동그라미, 눈 테두리에 닿을 때까지 초침 쪽으로 */
+  .iris {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 60%;                       /* 홍채 크기 */
+    height: 60%;
+    background: var(--bg);
+    border: 0.8px solid var(--line-color);   /* 홍채 선 두께 */
+    border-radius: 50%;
+    transform: translate(-50%, -50%) translate(var(--px, 0px), var(--py, 0px));
+    transition: transform 0.3s cubic-bezier(0.4, 2.1, 0.55, 0.45);
+  }
+
+  /* 눈동자: 까만 동그라미, 홍채·눈 테두리 끝에 붙어서 초침 쪽으로 */
+  .pupil {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 25%;                       /* 눈동자 크기 */
+    height: 25%;
+    background: var(--fg);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) translate(var(--px, 0px), var(--py, 0px));
+    transition: transform 0.3s cubic-bezier(0.4, 2.1, 0.55, 0.45);   /* 초침처럼 '틱' */
+  }
+
+  /* 눈꺼풀: 가끔 깜빡 */
+  .lid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    border-bottom: 0.8px solid var(--line-color);
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .eye.blink .lid { animation: blink 0.22s ease-in-out; }
+
+  @keyframes blink {
+    0%, 100% { transform: scaleY(0); }
+    50%      { transform: scaleY(1); }
+  }
+
+  /* 처음 위치 잡은 뒤부터 움직임 켜기 */
+  .ready .hand.hour,
+  .ready .hand.minute { transition: transform 1s linear; }
+
+  /* 초침: 진짜 시계처럼 '틱' 하고 살짝 튕김 */
+  .ready .hand.second { transition: transform 0.3s cubic-bezier(0.4, 2.1, 0.55, 0.45), height 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+
+  /* ===== 모바일: 이름 3줄 아래 남는 공간에 세로로 긴 타원 시계 ===== */
+  @media (max-width: 768px) {
+    .clock-face {
+      --w: 86vw;                                        /* 모바일 시계 너비 */
+      --h: min(140vw, calc(100dvh - 37.8vw - 104px));   /* 모바일 시계 높이: 이름과 메뉴 사이를 꽉 채움 */
+      --hour-len: 0.07;               /* 모바일 시침 선 길이 */
+      --min-len: 0.11;                /* 모바일 분침 선 길이 */
+      --tip: 0.13;                    /* 모바일 바늘 끝 얼굴 크기 */
+      --hub: 0.1;                     /* 모바일 눈알 크기 */
+      --num-size: 0.035;              /* 모바일 숫자 글자 크기 */
+
+      top: calc(37.8vw + 30px);       /* 이름 3줄 바로 아래 */
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ===== 메뉴 ===== */
   footer {
     position: absolute;
     bottom: 0;
@@ -81,43 +227,36 @@
     width: 100%;
     display: flex;
     justify-content: space-between;
-    padding: 0px 10px 10px;
+    padding: 0 12px calc(14px + env(safe-area-inset-bottom));
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 18px;
+    font-size: 14px;
     z-index: 3;
   }
 
   footer a {
     text-decoration: none;
-    color: #000;
+    color: var(--fg);
   }
 
-  /* ===== 모바일 ===== */
-  @media (max-width: 768px) {
-    .hero { padding: 14px 12px 0; }
+  /* ===== PC (마우스 있는 화면) ===== */
+  @media (hover: hover) and (min-width: 769px) {
+    .hero { padding: 10px 10px 0; }
 
+    /* 평소엔 겹쳐 있다가, 마우스 올리면 그 줄만 쫙 펼쳐짐 */
     .hero h1 {
-      font-size: 15vw;
-      line-height: 0.85;
+      font-size: 9vw;                 /* 이름 크기 — PC */
+      animation: none;
+      letter-spacing: var(--tight);
+      transition: letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: default;
     }
 
-    /* 얼굴 그리드: 텍스트 아래 남는 공간 가운데에 배치 */
-    .face-layer {
-      position: relative;
-      top: auto;
-      flex: 1;
-      align-content: center;
-      padding: 8px;
-      row-gap: 10px;
-    }
-
-    .face-layer img { width: 92%; }
+    .hero h1:hover { letter-spacing: var(--wide); }
 
     footer {
-      position: relative;
-      padding: 0 12px calc(14px + env(safe-area-inset-bottom));
-      font-size: 14px;
+      padding: 0 10px 10px;
+      font-size: 18px;
     }
   }
 </style>
@@ -125,37 +264,118 @@
 <body>
 
   <div class="hero">
-    <h1>NAHYUN KIM.</h1>
+    <h1 class="bold">NAHYUN KIM</h1>
+    <h1 class="regular" aria-hidden="true">NAHYUN KIM</h1>
+    <h1 class="light" aria-hidden="true">NAHYUN KIM</h1>
   </div>
 
-  <!-- 얼굴 이미지 10개: PC는 호버, 모바일은 탭하면 나타남 -->
-  <div class="face-layer">
-    <img src="face1.png" alt="">
-    <img src="face2.png" alt="">
-    <img src="face3.png" alt="">
-    <img src="face4.png" alt="">
-    <img src="face5.png" alt="">
-    <img src="face5.png" alt="">
-    <img src="face4.png" alt="">
-    <img src="face3.png" alt="">
-    <img src="face2.png" alt="">
-    <img src="face1.png" alt="">
+  <!-- 동그란 얼굴 시계 -->
+  <div class="clock-face" id="clockFace">
+    <div class="hand hour"><img src="2-black.png" alt=""></div>
+    <div class="hand minute"><img src="2-black.png" alt=""></div>
+    <div class="hand second"><img src="2-black.png" alt=""></div>
+    <div class="eye" id="eye">
+      <div class="iris" id="iris"></div>
+      <div class="pupil" id="pupil"></div>
+      <div class="lid"></div>
+    </div>
   </div>
 
   <footer>
-    <a href="mailto:nahyun050300@gmail.com">CONTACT</a>
+    <a href="mailto:nhnonghyupeunhaeng@gmail.com">CONTACT</a>
     <a href="about.html">ABOUT</a>
     <a href="work.html">WORK</a>
     <a href="https://www.instagram.com/projectskgus" target="_blank">INSTAGRAM</a>
   </footer>
 
 <script>
-  // 터치 기기(호버 없음): 탭하면 얼굴이 켜지고/꺼짐
-  if (window.matchMedia('(hover: none)').matches) {
-    document.querySelectorAll('.face-layer img').forEach(img => {
-      img.addEventListener('click', () => img.classList.toggle('on'));
-    });
+  // ===== 시계 숫자 (한글) =====
+  const NUMS = ['일', '이', '삼', '사', '오', '육', '칠', '팔', '구', '십', '십일', '십이'];
+
+  const face    = document.getElementById('clockFace');
+  const hourEl  = face.querySelector('.hand.hour');
+  const minEl   = face.querySelector('.hand.minute');
+  const secEl   = face.querySelector('.hand.second');
+
+  // 숫자 1~12를 얼굴로 그려서 타원 둘레에 배치
+  const INSET = 0.88;    // 1에 가까울수록 테두리에 붙음
+  const SEC_REACH = 0;   // 초침 얼굴이 숫자에 닿는 정도(px): +면 숫자를 더 덮고, -면 떨어짐
+
+  for (let n = 1; n <= 12; n++) {
+    const num = document.createElement('div');
+    num.className = 'num';
+    num.textContent = NUMS[n - 1];
+
+    const a = (n * 30) * Math.PI / 180;
+    num.style.left = (50 + 50 * INSET * Math.sin(a)) + '%';
+    num.style.top  = (50 - 50 * INSET * Math.cos(a)) + '%';
+    face.appendChild(num);
   }
+
+  // 오늘 자정 기준으로 지난 초 (자정 넘어가도 바늘이 거꾸로 안 돎)
+  const midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+
+  const pad = n => String(n).padStart(2, '0');
+
+  function tick() {
+    const now = new Date();
+    const s = Math.floor((now - midnight) / 1000);
+
+    const secDeg  = s * 6;      // 60초에 한 바퀴
+    const minDeg  = s * 0.1;    // 1시간에 한 바퀴
+    const hourDeg = s / 120;    // 12시간에 한 바퀴
+
+    hourEl.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+    minEl.style.transform  = `translateX(-50%) rotate(${minDeg}deg)`;
+    secEl.style.transform  = `translateX(-50%) rotate(${secDeg}deg)`;
+
+    // 초침: 방향마다 길이를 바꿔서 얼굴이 항상 숫자에 닿게
+    const W = face.clientWidth, H = face.clientHeight;
+    const css = getComputedStyle(face);
+    const neck = parseFloat(css.getPropertyValue('--neck')) / 100;
+    const numHalf = parseFloat(css.getPropertyValue('--num-size')) * H * 0.6;   // 숫자 글자 반쯤
+    const ra = W / 2 * INSET, rb = H / 2 * INSET;             // 숫자가 놓인 타원
+    const th = secDeg * Math.PI / 180;
+    const r  = 1 / Math.sqrt((Math.sin(th) / ra) ** 2 + (Math.cos(th) / rb) ** 2);
+    const faceLen = secEl.querySelector('img').offsetHeight * (1 - neck);
+    secEl.style.height = Math.max(r - faceLen - numHalf + SEC_REACH, 10) + 'px';
+
+    // 눈동자: 초침 방향으로
+    const eye = document.getElementById('eye');
+    const pupil = document.getElementById('pupil');
+    const iris  = document.getElementById('iris');
+    const R = eye.clientWidth / 2;
+    const hr = secDeg * Math.PI / 180;
+    const irisReach  = R - iris.offsetWidth / 2;        // 홍채가 눈 테두리에 딱 닿는 거리
+    const pupilReach = R - pupil.offsetWidth / 2;       // 눈동자도 끝에 딱 닿는 거리
+    iris.style.setProperty('--px', (Math.sin(hr) * irisReach) + 'px');
+    iris.style.setProperty('--py', (-Math.cos(hr) * irisReach) + 'px');
+    pupil.style.setProperty('--px', (Math.sin(hr) * pupilReach) + 'px');
+    pupil.style.setProperty('--py', (-Math.cos(hr) * pupilReach) + 'px');
+
+  }
+
+  // 가끔 눈 깜빡
+  function blink() {
+    const eye = document.getElementById('eye');
+    eye.classList.remove('blink');
+    void eye.offsetWidth;
+    eye.classList.add('blink');
+    setTimeout(blink, 2500 + Math.random() * 4000);
+  }
+  setTimeout(blink, 2000);
+
+  tick();
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => face.classList.add('ready'));
+  });
+
+  // 초가 바뀌는 순간에 맞춰 1초마다 실행
+  setTimeout(() => {
+    tick();
+    setInterval(tick, 1000);
+  }, 1000 - (Date.now() % 1000));
 </script>
 
 </body>
