@@ -246,6 +246,7 @@
     /* 평소엔 겹쳐 있다가, 마우스 올리면 그 줄만 쫙 펼쳐짐 */
     .hero h1 {
       font-size: 9vw;                 /* 이름 크기 — PC */
+      width: fit-content;             /* 호버 영역 = 이름 글자 부분만 (펼쳐지면 같이 늘어남) */
       animation: none;
       letter-spacing: var(--tight);
       transition: letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1);
