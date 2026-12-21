@@ -247,13 +247,14 @@
     .hero h1 {
       font-size: 9vw;                 /* 이름 크기 — PC */
       width: fit-content;             /* 호버 영역 = 이름 글자 부분만 (펼쳐지면 같이 늘어남) */
+      padding-right: calc(var(--tight) * -1);   /* 겹칠 때 영역 밖으로 삐져나온 뒤쪽 글자까지 호버 영역에 포함 */
       animation: none;
       letter-spacing: var(--tight);
-      transition: letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: letter-spacing 0.9s cubic-bezier(0.22, 1, 0.36, 1), padding-right 0.9s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: default;
     }
 
-    .hero h1:hover { letter-spacing: var(--wide); }
+    .hero h1:hover { letter-spacing: var(--wide); padding-right: 0; }
 
     footer {
       padding: 0 10px 10px;
